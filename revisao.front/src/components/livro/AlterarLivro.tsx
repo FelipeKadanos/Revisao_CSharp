@@ -14,7 +14,7 @@ function AlterarLivro() {
 
     async function buscarLivroIdAPI(id: number) {
         try {
-            const resposta = await axios.get<Livro>(`http://localhost:5152/api/livro/buscar/${id}`);
+            const resposta = await axios.get<Livro>(`http://localhost:5000/api/livro/buscar/${id}`);
             setNome(resposta.data.nome);
             setAutor(resposta.data.autor);
         } catch (error) {
@@ -34,7 +34,7 @@ function AlterarLivro() {
         }
 
         try {
-            const resposta = await axios.put(`http://localhost:5152/api/livro/alterar/${id}`, livro);
+            const resposta = await axios.put(`http://localhost:5000/api/livro/alterar/${id}`, livro);
             console.log(resposta.data);
         } catch (error) {
             console.log(error);
@@ -42,20 +42,20 @@ function AlterarLivro() {
     }
 
     return (
-        <div>
+        <section className="card border-0 shadow-sm col-md-8 col-lg-6 mx-auto p-4">
             <form onSubmit={submeterLivro}>
-                <h1>Alterar Livros </h1>
-                <div>
-                    <label>Nome</label>
-                    <input type="text" value={nome} onChange={(e) => setNome(e.target.value)} required />
+                <h1 className="h3 mb-4">Alterar livro</h1>
+                <div className="mb-3">
+                    <label htmlFor="nome" className="form-label">Nome do livro</label>
+                    <input id="nome" className="form-control" type="text" value={nome} onChange={(e) => setNome(e.target.value)} required />
                 </div>
-                <div>
-                    <label>Autor</label>
-                    <input type="text" value={autor} onChange={(e) => setAutor(e.target.value)} required />
+                <div className="mb-4">
+                    <label htmlFor="autor" className="form-label">Autor</label>
+                    <input id="autor" className="form-control" type="text" value={autor} onChange={(e) => setAutor(e.target.value)} required />
                 </div>
-                <button type="submit">Salvar</button>
+                <button type="submit" className="btn btn-primary">Salvar</button>
             </form>
-        </div>
+        </section>
     );
 }
 

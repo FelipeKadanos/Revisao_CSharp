@@ -43,24 +43,25 @@ function CadastrarLivro() {
   }
   
   return (
-    <div>
-      <h2>Cadastrar Livro</h2>
+    <section className="card border-0 shadow-sm col-md-8 col-lg-6 mx-auto p-4">
+      {/* O formulario fica centralizado em telas maiores. */}
+      <h1 className="h3 mb-4">Cadastrar livro</h1>
 
       <form onSubmit={submeterLivroAPI}>
 
-        <div>
-          <label htmlFor="nome">Nome:</label>
-          <input type="text" onChange={(e) => setNome(e.target.value)} required />
+        <div className="mb-3">
+          <label htmlFor="nome" className="form-label">Nome do livro</label>
+          <input id="nome" className="form-control" type="text" onChange={(e) => setNome(e.target.value)} required />
         </div>
 
-        <div>
-          <label htmlFor="autor">Autor:</label>
-          <input type="text" onChange={(e) => setAutor(e.target.value)} required />
+        <div className="mb-4">
+          <label htmlFor="autor" className="form-label">Autor</label>
+          <input id="autor" className="form-control" type="text" onChange={(e) => setAutor(e.target.value)} required />
         </div>
 
-        <button type="submit">Cadastrar</button>
+        <button type="submit" className="btn btn-primary">Cadastrar</button>
       </form>
-    </div>
+    </section>
   )
 }
 
