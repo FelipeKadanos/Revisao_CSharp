@@ -237,5 +237,5 @@ Para realizarmos a navegação precisamos instalar uma biblioteca. E tambem ja a
 * React DOM e Axios
 ```shell
 cd MeuProjeto.front
-npm install react-router-dom @types/react-router-dom axios @types/axios
+npm install react-router-dom @types/react-router-dom axios @types/axios bootstrap
 ```
